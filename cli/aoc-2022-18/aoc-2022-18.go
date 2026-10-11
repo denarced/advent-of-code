@@ -17,6 +17,8 @@ func main() {
 	lines, err := shared.ReadLinesFromFile(fmt.Sprintf("data/%s.txt", id))
 	shared.Die(err, "ReadLinesFromFile")
 
-	fmt.Printf("Total surface area: %d\n", aoc2218.DeriveSurfaceArea(lines))
+	fmt.Println("Surface area:")
+	fmt.Printf("    Total:    %d\n", aoc2218.DeriveSurfaceArea(lines, false))
+	fmt.Printf("    External: %d\n", aoc2218.DeriveSurfaceArea(lines, true))
 	shared.Logger.Info("Done.")
 }
