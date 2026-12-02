@@ -17,6 +17,7 @@ func main() {
 	lines, err := shared.ReadLinesFromFile(fmt.Sprintf("data/%s.txt", id))
 	shared.Die(err, "ReadLinesFromFile")
 
-	fmt.Printf("Most common: %d\n", aoc2601.DeriveMostCommon(lines))
+	fmt.Printf("Most common: %d\n", aoc2601.DeriveExtreme(lines, true))
+	fmt.Printf("Least common: %d\n", aoc2601.DeriveExtreme(lines, false))
 	shared.Logger.Info("Done.")
 }

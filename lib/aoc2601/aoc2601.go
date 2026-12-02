@@ -8,8 +8,8 @@ import (
 	"github.com/denarced/advent-of-code/shared"
 )
 
-func DeriveMostCommon(lines []string) int64 {
-	shared.Logger.Info("Derive most common values.", "line count", len(lines))
+func DeriveExtreme(lines []string, mostCommon bool) int64 {
+	shared.Logger.Info("Derive extreme end of values.", "line count", len(lines))
 	values := make([]int64, 0, len(lines))
 	for _, each := range lines {
 		tripped := strings.TrimSpace(each)
@@ -28,7 +28,7 @@ func DeriveMostCommon(lines []string) int64 {
 	for _, each := range values {
 		freq[each]++
 	}
-	trip := deriveHighestFrequencies(freq, 3)
+	trip := deriveExtremeEndOfFrequencies(freq, 3, mostCommon)
 	result := trip[0]
 	for _, each := range trip[1:] {
 		next := result * each
@@ -38,16 +38,26 @@ func DeriveMostCommon(lines []string) int64 {
 		result = next
 	}
 
-	shared.Logger.Info("Most common derived.", "product", result, "values", trip)
+	shared.Logger.Info(
+		"Extreme derived.",
+		"most common", mostCommon,
+		"product", result,
+		"values", trip,
+	)
 	return result
 }
 
-func deriveHighestFrequencies(freq map[int64]int, count int) []int64 {
+func deriveExtremeEndOfFrequencies(freq map[int64]int, count int, mostCommon bool) []int64 {
 	var sorted []int
 	for _, each := range freq {
 		sorted = append(sorted, each)
 	}
-	slices.Sort(sorted)
+	slices.SortFunc(sorted, func(a, b int) int {
+		if mostCommon {
+			return a - b
+		}
+		return b - a
+	})
 	var topFreqs []int
 	for i := len(sorted) - 1; i >= len(sorted)-count; i-- {
 		topFreqs = append(topFreqs, sorted[i])
