@@ -23,7 +23,6 @@ func DeriveExtreme(lines []string, mostCommon bool) int64 {
 		}
 		values = append(values, n)
 	}
-	slices.Sort(values)
 	freq := map[int64]int{}
 	for _, each := range values {
 		freq[each]++
@@ -59,7 +58,8 @@ func deriveExtremeEndOfFrequencies(freq map[int64]int, count int, mostCommon boo
 		return b - a
 	})
 	var topFreqs []int
-	for i := len(sorted) - 1; i >= len(sorted)-count; i-- {
+	low := max(0, len(sorted)-count)
+	for i := len(sorted) - 1; i >= low; i-- {
 		topFreqs = append(topFreqs, sorted[i])
 	}
 	var result []int64
