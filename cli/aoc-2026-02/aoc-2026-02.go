@@ -17,6 +17,8 @@ func main() {
 	lines, err := shared.ReadLinesFromFile(fmt.Sprintf("data/%s.txt", id))
 	shared.Die(err, "ReadLinesFromFile")
 
-	fmt.Printf("Step count: %d\n", aoc2602.CountSteps(lines[0]))
+	fmt.Println("Steps:")
+	fmt.Printf("    Direct:    %d\n", aoc2602.CountSteps(lines[0]))
+	fmt.Printf("    Prolonged: %d\n", aoc2602.CountLongestSteps(lines[0]))
 	shared.Logger.Info("Done.")
 }
