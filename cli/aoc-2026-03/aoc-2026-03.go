@@ -17,6 +17,8 @@ func main() {
 	lines, err := shared.ReadLinesFromFile(fmt.Sprintf("data/%s.txt", id))
 	shared.Die(err, "ReadLinesFromFile")
 
-	fmt.Printf("Square count: %d\n", aoc2603.CountSquares(lines))
+	fmt.Println("Count:")
+	fmt.Printf("    Squares:    %d\n", aoc2603.CountSquares(lines))
+	fmt.Printf("    Rectangles: %d\n", aoc2603.CountRectangles(lines))
 	shared.Logger.Info("Done.")
 }
