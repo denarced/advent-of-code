@@ -17,6 +17,8 @@ func main() {
 	lines, err := shared.ReadLinesFromFile(fmt.Sprintf("data/%s.txt", id))
 	shared.Die(err, "ReadLinesFromFile")
 
-	fmt.Printf("Sum of reachable numbers: %d\n", aoc2605.SumReachableNumbers(lines[0]))
+	fmt.Println("Sum of reachable numbers with limit:")
+	fmt.Printf("    3: %d\n", aoc2605.SumReachableNumbers(lines[0], 3, -1))
+	fmt.Printf("    ∞: %d\n", aoc2605.SumReachableNumbers(lines[0], -1, 9999))
 	shared.Logger.Info("Done.")
 }

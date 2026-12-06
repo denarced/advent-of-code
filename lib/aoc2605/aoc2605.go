@@ -2,6 +2,7 @@ package aoc2605
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -9,17 +10,32 @@ import (
 	"github.com/denarced/gent"
 )
 
-func SumReachableNumbers(buttonLabel string) int {
-	shared.Logger.Info("Sum reachable numbers.", "button label", buttonLabel)
+func SumReachableNumbers(buttonLabel string, limit, maxValue int) int {
+	shared.Logger.Info(
+		"Sum reachable numbers.",
+		"button label", buttonLabel,
+		"limit", limit,
+		"max value", maxValue,
+	)
 	distinct := gent.NewSet(0)
 	buttons := parseButtons(buttonLabel)
 	shared.Logger.Info("Buttons parsed.", "count", len(buttons))
-	dive(distinct, 0, 3, buttons)
+	var seen [][]int
+	if limit < 0 {
+		seen = make([][]int, len(buttons))
+	}
+	var skipCount int
+	dive(distinct, seen, 0, limit, maxValue, buttons, &skipCount)
 	var sum int
 	distinct.ForEachAll(func(i int) {
 		sum += i
 	})
-	shared.Logger.Info("Reached numbers summed.", "sum", sum, "count", distinct.Count())
+	shared.Logger.Info(
+		"Reached numbers summed.",
+		"sum", sum,
+		"count", distinct.Count(),
+		"skip count", skipCount,
+	)
 	return sum
 }
 
@@ -96,15 +112,36 @@ func parseIntOrPanic(s string) int {
 	return i
 }
 
-func dive(distinct *gent.Set[int], n, clicks int, buttons []buttonFunc) {
+func dive(
+	distinct *gent.Set[int],
+	seen [][]int,
+	n, clicks, maxValue int,
+	buttons []buttonFunc,
+	skipCount *int,
+) {
 	distinct.Add(n)
-	if clicks <= 0 {
+	if clicks == 0 {
 		return
 	}
 
-	for _, btn := range buttons {
+	for i, btn := range buttons {
+		seenIndex := -1
+		if seen != nil {
+			var exists bool
+			seenIndex, exists = slices.BinarySearch(seen[i], n)
+			if exists {
+				*skipCount++
+				continue
+			}
+		}
 		newValue := btn(n)
+		if maxValue > 0 && newValue > maxValue {
+			continue
+		}
+		if seenIndex >= 0 {
+			seen[i] = slices.Insert(seen[i], seenIndex, n)
+		}
 		shared.Logger.Debug("Clicked.", "level", clicks, "from", n, "to", newValue)
-		dive(distinct, newValue, clicks-1, buttons)
+		dive(distinct, seen, newValue, clicks-1, maxValue, buttons, skipCount)
 	}
 }
