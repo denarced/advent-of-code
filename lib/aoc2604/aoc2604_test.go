@@ -9,13 +9,20 @@ import (
 )
 
 func TestCountRequiredInstructions(t *testing.T) {
-	shared.InitTestLogging(t)
-	req := require.New(t)
+	run := func(filen string, sumOfLines bool, expected int) {
+		t.Run(filen, func(t *testing.T) {
+			shared.InitTestLogging(t)
+			req := require.New(t)
 
-	lines, err := inr.ReadPath("testdata/in.txt")
-	req.NoError(err, "failed to read test data")
+			lines, err := inr.ReadPath("testdata/" + filen)
+			req.NoError(err, "failed to read test data")
 
-	req.Equal(16, CountRequiredInstructions(lines))
+			req.Equal(expected, CountRequiredInstructions(lines, sumOfLines))
+		})
+	}
+
+	run("in.txt", true, 16)
+	run("in2.txt", false, 16)
 }
 
 func TestDeriveMinInstructionForBarcode(t *testing.T) {

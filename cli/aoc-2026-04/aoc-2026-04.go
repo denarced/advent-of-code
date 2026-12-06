@@ -17,6 +17,8 @@ func main() {
 	lines, err := shared.ReadLinesFromFile(fmt.Sprintf("data/%s.txt", id))
 	shared.Die(err, "ReadLinesFromFile")
 
-	fmt.Printf("Required instruction: %d\n", aoc2604.CountRequiredInstructions(lines))
+	fmt.Println("Required instructions:")
+	fmt.Printf("    Sum:          %d\n", aoc2604.CountRequiredInstructions(lines, true))
+	fmt.Printf("    Concatenated: %d\n", aoc2604.CountRequiredInstructions(lines, false))
 	shared.Logger.Info("Done.")
 }

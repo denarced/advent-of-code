@@ -2,17 +2,27 @@ package aoc2604
 
 import (
 	"slices"
+	"strings"
 
 	"github.com/denarced/advent-of-code/shared"
 )
 
-func CountRequiredInstructions(lines []string) int {
-	shared.Logger.Info("Sum required instructions.", "barcode count", len(lines))
+func CountRequiredInstructions(lines []string, sumOfLines bool) int {
+	shared.Logger.Info(
+		"Count required instructions.",
+		"sum", sumOfLines,
+		"line count", len(lines),
+	)
 	var sum int
-	for _, each := range lines {
-		count := deriveMinInstructionForBarcode(each)
-		shared.Logger.Info("Instructions derived for barcode.", "barcode", each, "count", count)
-		sum += count
+	if sumOfLines {
+		for _, each := range lines {
+			count := deriveMinInstructionForBarcode(each)
+			shared.Logger.Info("Instructions derived for barcode.", "barcode", each, "count", count)
+			sum += count
+		}
+	} else {
+		joined := strings.Join(lines, "")
+		sum = deriveMinInstructionForBarcode(joined)
 	}
 	shared.Logger.Info("Required instructions summed.", "sum", sum)
 	return sum
