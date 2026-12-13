@@ -196,6 +196,10 @@ func (v Direction) TurnRealLeft() Direction {
 	}
 }
 
+func (v Direction) Reverse() Direction {
+	return Direction{X: -v.X, Y: -v.Y}
+}
+
 type Loc struct {
 	X int
 	Y int
